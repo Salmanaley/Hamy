@@ -1,0 +1,474 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account record containing PII restricted strictly to the owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9_\\.]+$"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "snapScore": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "username", "photoUrl", "snapScore", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII searchable Hamy profile for friend discovery and chat headers.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9_\\.]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "snapScore": {
+          "type": "integer"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "username", "displayName", "photoUrl", "bio", "snapScore", "visibility", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Two-person Hamy chat and snap conversation metadata with streak tracking.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Strictly 2 participant UIDs."
+        },
+        "userA": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userB": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userAName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userBName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userAAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "userBAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "streakCount": {
+          "type": "integer"
+        },
+        "lastActivityType": {
+          "type": "string",
+          "enum": ["empty", "text", "snap", "voice", "video", "document", "opened", "saved"]
+        },
+        "lastSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastPreview": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "unreadForA": {
+          "type": "integer"
+        },
+        "unreadForB": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "chatId",
+        "participantIds",
+        "userA",
+        "userB",
+        "userAName",
+        "userBName",
+        "userAAvatar",
+        "userBAvatar",
+        "streakCount",
+        "lastActivityType",
+        "lastSenderId",
+        "lastPreview",
+        "unreadForA",
+        "unreadForB",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual ephemeral Snap or text message inside a chat thread.",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["text", "snap", "voice", "video", "document"]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "fileSize": {
+          "type": "integer"
+        },
+        "isOneView": {
+          "type": "boolean"
+        },
+        "replyPreview": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "reactions": {
+          "type": "object",
+          "description": "Fixed emoji reaction counts map (heart, laugh, fire, wow, clap)."
+        },
+        "durationSec": {
+          "type": "integer"
+        },
+        "isOpened": {
+          "type": "boolean"
+        },
+        "isSaved": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "messageId",
+        "chatId",
+        "senderId",
+        "senderName",
+        "kind",
+        "text",
+        "mediaUrl",
+        "caption",
+        "durationSec",
+        "isOpened",
+        "isSaved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "User-published vertical story visible in Hamy Stories feed.",
+      "type": "object",
+      "properties": {
+        "storyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["image", "video", "text"]
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bgTheme": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "viewCount": {
+          "type": "integer"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "storyId",
+        "authorId",
+        "authorName",
+        "authorUsername",
+        "authorAvatar",
+        "mediaUrl",
+        "caption",
+        "viewCount",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Two-user friendship request and acceptance record between Hamy users.",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Sorted pair of the two user UIDs."
+        },
+        "fromUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "fromUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "fromAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "toUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "toName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "toUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "toAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "declined"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "requestId",
+        "participantIds",
+        "fromUid",
+        "fromName",
+        "fromUsername",
+        "fromAvatar",
+        "toUid",
+        "toName",
+        "toUsername",
+        "toAvatar",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user PII document readable and writable strictly by the owning user."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public Hamy user directory without PII."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Two-participant chat and snap metadata document."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Subcollection of chat messages and ephemeral snaps guarded by parent chat membership."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "User stories feed."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend request and friendship acceptance state between two users."
+    }
+  }
+}
